@@ -1,9 +1,8 @@
 # Manifest and resources inventory
 
 Static inventory of the packaging, permissions, components and resources of `TCorrectionJM.apk`
-(`com.softwinner.tcorrection`). Written by worker **w1** in a fixed-scope static-analysis wave.
-No device, no adb, no network, no rebuild: all statements come from the pre-decoded read-only trees
-plus one optional read-only REA call.
+(`com.softwinner.tcorrection`).
+No device, no adb, no network, no rebuild: all statements come from the pre-decoded read-only trees.
 
 ## Scope
 
@@ -45,22 +44,13 @@ Read-only inputs used (paths relative to the project root):
 | `work\decoded\original\META-INF\MANIFEST.MF` | confirmation that the APK has one `classes.dex`, `resources.arsc`, and no `lib/` or `assets/` |
 | `TCorrectionJM.md` | repo note used only for cross-checking (label, version) |
 
-Optional confirmation tool (one call, succeeded, read-only, artifact authority):
-
-* `tools.rea.inspect_android_package(path="TCorrectionJM.apk", detail="summary")`
-  returned `evidence_id = ev_061fdda5221e37476da57d37b4d633bb9f8da5971a7cd21697daff955d42a909`,
-  authority `shipped-artifact`, confidence `derived`, with `package_name=com.softwinner.tcorrection`,
-  `version_name=11`, `version_code=30`, `min_sdk=30`, `target_sdk=30`, and the same permission list
-  recorded in Observations §2.
-
 Not used: `adb`, `apktool`, `jadx`, any device or network access, any build step.
 
 ## Observations
 
 ### 1. Manifest identity and SDK
 
-* Declared package is `com.softwinner.tcorrection` (`work\decoded\AndroidManifest.xml:2`), confirmed
-  by REA (`package_name=com.softwinner.tcorrection`, evidence above).
+* Declared package is `com.softwinner.tcorrection` (`work\decoded\AndroidManifest.xml:2`).
 * `android:sharedUserId="android.uid.system"` on `<manifest>`
   (`work\decoded\AndroidManifest.xml:2`).
 * `android:compileSdkVersion="30"`, `android:compileSdkVersionCodename="11"`,
@@ -70,8 +60,7 @@ Not used: `adb`, `apktool`, `jadx`, any device or network access, any build step
   `<uses-sdk>` element (`work\decoded\AndroidManifest.xml:1-40`). These were moved by the decoder
   into `work\decoded\apktool.yml`: `minSdkVersion: 30`, `targetSdkVersion: 30`
   (`work\decoded\apktool.yml:7-8`) and `versionCode: 30`, `versionName: 11`
-  (`work\decoded\apktool.yml:10-11`); both values are independently confirmed by the REA summary
-  (`min_sdk=30`, `target_sdk=30`, `version_code=30`, `version_name=11`).
+  (`work\decoded\apktool.yml:10-11`).
 * Resource package id is 127 (`work\decoded\apktool.yml:13`), i.e. base `0x7f`.
 * There is no `<permission>` declaration (the app defines no custom permission) and no `<queries>`
   element anywhere in the manifest (`work\decoded\AndroidManifest.xml:1-40`).
@@ -88,8 +77,7 @@ Not used: `adb`, `apktool`, `jadx`, any device or network access, any build step
 | 3 | `android.software.leanback` | `false` |
 | 4 | `android.hardware.touchscreen` | `false` |
 
-`uses-permission` (`work\decoded\AndroidManifest.xml:5-20`, reproduced verbatim and in order by the
-REA summary):
+`uses-permission` (`work\decoded\AndroidManifest.xml:5-20`):
 
 | Line | Permission |
 |---|---|
@@ -423,11 +411,10 @@ Everything in this section is a reasoned conclusion, not a directly read value.
 
 1. Which external component starts `ProjectionSettingActivity`. The APK declares no `LAUNCHER`
    category (`work\decoded\AndroidManifest.xml:22-26`), so the caller lives outside this APK; the
-   repo note does not name it (`TCorrectionJM.md:16`). Possibly documented in `apps.md`/`clean.md`
-   (not in this worker's inputs).
+   repo note does not name it (`TCorrectionJM.md:16`).
 2. Whether the APK's binary manifest really stores `versionCode`/`versionName`, or they were only in
    `resources.arsc`/the AOSP build metadata: the decoded XML omits them
-   (`work\decoded\AndroidManifest.xml:1-40`) while `apktool.yml:10-11` and REA report 30 / 11.
+   (`work\decoded\AndroidManifest.xml:1-40`) while `apktool.yml:10-11` reports 30 / 11.
    No re-decode is allowed, so the placement is unverified.
 3. Why the shipped label is `TCorrectionJM` while the note says *TCorrection*
    (`work\decoded\res\values\strings.xml:32` vs `TCorrectionJM.md:7`); which one the device actually
@@ -448,8 +435,7 @@ Everything in this section is a reasoned conclusion, not a directly read value.
 
 ## Change candidates
 
-Concrete and minimal, ordered by necessity. Each item is scoped to this worker's areas (manifest,
-resources, packaging); behaviour changes belong to the code workers.
+Concrete and minimal, ordered by necessity, scoped to manifest, resources, and packaging.
 
 ### Rebrand (minimum set to make a distinct, installable clone)
 

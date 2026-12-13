@@ -1,12 +1,12 @@
 # Keystone and trapezoid logic
 
 Static analysis of `TCorrectionJM.apk` (`com.softwinner.tcorrection`). Read-only: no device, no
-network, no disassembly performed by this worker. All references are to the pre-decoded trees that
+network, no live disassembly performed. All references are to the pre-decoded trees that
 already existed in the repository.
 
 ## Scope
 
-Covered (worker `w2`):
+Covered:
 
 - Keystone / trapezoid geometry: the transform math, corner model, scaling factors, rotation,
   aspect override, defaults and clamps.
@@ -20,7 +20,7 @@ Covered (worker `w2`):
 Out of scope for this file: focus/zoom **motor** control (`/sys/devices/platform/motor0/*`,
 `motoctrl.MotorCtrl`), USB configuration import (`h713_config.txt`), HDCP key update, mirror/flip
 mode (`persist.sys.filp.mode` beyond its role as a gate), resources/PNG content, APK packaging and
-signature. Those belong to other workers' files.
+signature. Those are covered in the companion dossiers.
 
 Note on package naming (decompiler artifacts, same original package
 `com.softwinner.tcorrection.trapezoid`): JADX writes it as
@@ -53,11 +53,6 @@ Artifacts read (all pre-existing, unmodified):
 | `work\decoded\res\values\arrays.xml:3-17` | Menu labels, in order, mapping list index → feature |
 | `work\decoded\res\values\strings.xml:113,115,116` | `Projection Settings`, adjust/reset/back footers |
 | `work\decoded\res\layout\activity_manuel_correction.xml:5-10`, `work\decoded\res\layout\activity_zoomscreen.xml:5-10` | Edge/zoom frame views |
-
-Optional REA confirmation tool: **not used for evidence.** One attempt was made,
-`tools.rea.search_android_classes` without a `path` argument, and it failed input validation
-(`path: Invalid input: expected string, received undefined`). No retry was made on purpose: further
-use risked triggering a fresh decode/index of the APK, which the task forbids ("do not run apktool
 or jadx again"). All findings below therefore rest on the decoded trees only.
 
 ## Observations

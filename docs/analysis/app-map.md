@@ -1,8 +1,10 @@
 # TCorrectionJM — consolidated static map
 
-Aggregation of the four subsystem dossiers produced by the static-analysis wave.
-Static analysis only: the APK and its decoded trees were inspected, no device was
-used, and no code was executed.
+Consolidated static analysis of the vendor keystone app `TCorrectionJM.apk`
+(`com.softwinner.tcorrection`), summarizing the four subsystem dossiers. Static analysis only: the
+APK and its decoded trees were inspected, no device was used, and no code was executed.
+
+See also: [Project README](../../README.md) · [TCorrectionJM Overview](../TCorrectionJM.md)
 
 - Target: `TCorrectionJM.apk` (4,401,241 bytes, md5 `382355ae2ed10de73204cf11a2d4a52c`)
 - Decoded trees: `work\decoded` (apktool: manifest + smali + resources) and `work\jadx-src` (jadx Java decompilation, `jadx -d work\jadx-src original-apk\TCorrectionJM.apk`); the dossiers cite both by path and line
@@ -93,35 +95,10 @@ used, and no code was executed.
    no way to open it from the UI.
 5. `sharedUserId=android.uid.system` cannot be kept by a differently signed, non-platform app.
 
-## Candidate changes (decision menu)
-
-**A. Rebrand + coexistence** (minimum to install side by side)
-a new package and label; own provider authority; own process name;
-**add a `LAUNCHER` entry**; drop `sharedUserId` and signature/privileged permissions; remove the
-inert boot receiver and `persistent=true`; do not start the service at boot; set the five activities
-and the service to non-exported.
-
-**B. Privileged write with su fallback** (needed to work outside the system uid)
-One abstraction for the three families — direct write → `su`-assisted (`setprop` / `echo > sysfs`) →
-logged user-visible failure. Covers the 71 property writes, the `motor0` sysfs writes and the
-SurfaceFlinger call.
-
-**C. Bug fixes** (from the defect table)
-D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11.
-
-**D. Feature increments**
-Configurable keystone step (now `uiValue * 3`) and zoom step (now `1`); single-source clamp/default
-limits; re-apply stored geometry when the UI opens (replacing boot auto-apply); zoom/focus presets
-via keys; expose rotation as a UI control; overlay without AppOps self-grant.
-
-**E. Remove OEM vendor paths** (risk reduction)
-`/oem/**`, `/Reserve0/**`, `h713_config.txt` merge, `com.softwinner.update` launch, `UpdateHdcpkey`
-(`fw_ksv.bin`), `persist.sys.virtual.*` / timezone / locale overrides, `TvdFileManager` launches.
-
 ## Unknowns (static limits)
 
 - Whether the ROM is signed with AOSP test keys (would allow keeping `android.uid.system`) —
-  **cannot be determined without the device**, and the device is out of scope.
+  **cannot be determined from static inspection alone**.
 - Whether `SurfaceFlinger` transact 1050 requires system uid.
 - Whether the geometry survives reboot by other firmware components (the APK does not re-apply it).
 - Runtime behaviour of remote-control key handling on the actual hardware.

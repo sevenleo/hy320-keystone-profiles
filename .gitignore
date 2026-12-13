@@ -14,9 +14,6 @@ out/
 tools/*
 !tools/env.ps1
 
-# Third-party analysis checkouts, if recreated for a new analysis
-rea/
-
 # Signing keys and APK binaries (vendor input and build outputs)
 keys/
 *.keystore

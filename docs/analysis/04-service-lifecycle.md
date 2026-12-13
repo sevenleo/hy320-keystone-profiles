@@ -1,6 +1,6 @@
 # Service lifecycle, boot behavior and privileged call-sites
 
-Worker: w4. Static analysis only — no device, no network, no build, no re-decode.
+Static analysis only — no device, no network, no build, no re-decode.
 Target: `TCorrectionJM.apk` (read-only). Rebrand impact = a clone rebuilt under a new package id, delivered as an ordinary (non-system) APK.
 
 ## Scope
@@ -13,7 +13,7 @@ In scope (read from the pre-decoded trees only):
 4. Rebrand hazards — every literal occurrence of the original package id and every OEM-owned action / component / authority string, with a change / keep / ambiguous verdict.
 5. Failure assessment and minimal adaptation for a clone that is not a system app.
 
-Out of scope (other workers): UI layout and string resources (except where they carry the package id), decompiler quality, runtime behaviour, device state.
+Out of scope: UI layout and string resources (except where they carry the package id), decompiler quality, runtime behaviour, device state.
 
 ## Evidence
 
@@ -27,11 +27,8 @@ Read-only inputs used (paths relative to the project root):
 | `work/decoded/res/**` | package-id literals in layout XML, app strings |
 | `work/decoded/apktool.yml` | version / sdk metadata |
 | `TCorrectionJM.md` | supplied context (package, version, system-app claim, property families) |
-| REA `tools.rea.inspect_android_package` | one confirmation call, succeeded (see below) |
 
-MEASURED (probably == maybe): every `file:line` below was read from the decoded tree. Unless stated otherwise, `...smali:NNN` and the corresponding `.java:MMM` are the same instruction; when only one is cited, the other was not needed.
-
-REA confirmation (1 call, succeeded, `confidence=derived`, `authority=shipped-artifact`, evidence `ev_11fa5e88…b09863`): `package_name=com.softwinner.tcorrection`, `version_name=11`, `version_code=30`, `min_sdk=30`, `target_sdk=30`, `class_count=687`, and the 16 declared permissions matching `work/decoded/AndroidManifest.xml:5-20`. REA reported `signature_verification: not_performed`; the manifest in `work/decoded` is the authoritative decoded form. No other REA tool was needed; no REA call failed.
+Every `file:line` below was read from the decoded tree. Unless stated otherwise, `...smali:NNN` and the corresponding `.java:MMM` are the same instruction; when only one is cited, the other was not needed.
 
 ## Observations
 

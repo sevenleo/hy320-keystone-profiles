@@ -1,41 +1,88 @@
-# Keystone Profiles
+<div align="center">
+  <img src="src/app-overlay/icons/projector-source.png" width="88" alt="Keystone Profiles icon" />
+  <h1>Keystone Profiles</h1>
+  <p>
+    Named image-geometry profiles for the <strong>HY320</strong> Android TV projector (<code>H713M-android11-v1.0</code>).<br/>
+    Save keystone corners, zoom, and keystone angles per room or wall, and switch between them safely without replacing the stock projector app.
+  </p>
 
-Named **image-geometry profiles** for the HY320 Android TV projector. Keystone Profiles saves the
-current keystone corners, zoom and keystone angles under a name, and puts any saved profile back
-later, for example one profile per wall or room. It installs next to the projector's own keystone
-app and never replaces it.
+  <p>
+    <img src="https://img.shields.io/badge/Android-11%20(API%2030)-3DDC84?logo=android&logoColor=white" alt="Android 11 (API 30)" />
+    <img src="https://img.shields.io/badge/Tested-HY320%20(H713M--android11--v1.0)-0A66C2" alt="Tested on HY320 (H713M-android11-v1.0)" />
+    <img src="https://img.shields.io/badge/Permissions-None-brightgreen" alt="Zero Permissions" />
+    <img src="https://img.shields.io/badge/Root-Not%20Required-brightgreen" alt="Root Not Required" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+  </p>
+</div>
 
-> **Tested on one device only.** It was built and tested on the projector and firmware listed under
-> [Supported device](#supported-device). On the same model and firmware it is expected to work. On
-> any other model or firmware it is **untested**: check the compatibility commands below first, and
-> keep the [recovery steps](#recovery) at hand.
+> [!WARNING]
+> **Tested on one exact device and firmware only.**
+> Keystone Profiles was built and tested exclusively on the **HY320** projector running firmware **`H713M-android11-v1.0`** (details under [Supported Device](#supported-device)).
+> - **Same model and firmware:** expected to work out of the box.
+> - **Any other model or firmware:** **untested** — run the [Quick Compatibility Check](#quick-compatibility-check) first and keep the [Recovery](#recovery) steps at hand.
 
-## Download
+## Contents
 
-| File | What it is |
-|---|---|
-| [**release/KeystoneProfiles.apk**](release/KeystoneProfiles.apk) | Keystone Profiles 3.0.0, ready to install (package `io.github.sevenleo.keystoneprofiles`) |
-| Original keystone app (`TCorrectionJM.apk`) | **Not distributed here**: it is the manufacturer's software and is already on the projector (`/system/app/TCorrectionJM/TCorrectionJM.apk`). It is needed only to build from source; [Build](#build) shows how to copy it from your own device. |
+- [Download & Install](#download--install)
+- [Supported Device](#supported-device)
+- [Features](#features)
+- [How to Use](#how-to-use)
+- [How It Works](#how-it-works)
+- [Safety Guards](#safety-guards)
+- [Recovery](#recovery)
+- [Known Limitations](#known-limitations)
+- [Build from Source](#build-from-source)
+- [Project Structure](#project-structure)
+- [Documentation](#documentation)
+- [License & Disclaimer](#license--disclaimer)
 
-On GitHub, open the APK link and choose **Download raw file**.
+---
 
-## Supported device
+## Download & Install
 
-| Property | Value | How to read it (`adb shell getprop …`) |
+| Artifact | Where to get it | Notes |
 |---|---|---|
-| Model | **HY320** projector | `ro.product.model` |
-| Firmware | **H713M-android11-v1.0** | `ro.product.firmware` |
-| Build | `SP1A.210812.015-1730867974`, incremental `7679548`, built 2021-08-27 | `ro.build.display.id`, `ro.build.version.incremental` |
-| Android | 11 (API 30), security patch 2021-10-05 | `ro.build.version.release`, `ro.build.version.security_patch` |
-| SoC | Allwinner H713M (`sun50iw12p1`, platform `ares`), `armeabi-v7a` user space | `ro.sys.cputype`, `ro.hardware`, `ro.board.platform` |
-| Panel | 1280×720 | `adb shell wm size` |
-| Keystone app | `com.softwinner.tcorrection`, versionName `11`, versionCode `30`; APK md5 `382355ae2ed10de73204cf11a2d4a52c` | `adb shell dumpsys package com.softwinner.tcorrection` |
+| **Keystone Profiles APK** (`io.github.sevenleo.keystoneprofiles`) | [**GitHub Releases**](../../releases) or direct file [**release/KeystoneProfiles.apk**](release/KeystoneProfiles.apk) | Ready-to-install side-by-side APK. On GitHub, open the file link and choose **Download raw file**, or download from Releases. See [CHANGELOG](docs/CHANGELOG.md) for release notes. |
+| **Original keystone app** (`TCorrectionJM.apk`) | Already on the projector (`/system/app/TCorrectionJM/TCorrectionJM.apk`) | **Never distributed here** (manufacturer software). Required only if you build from source; [Build from Source](#build-from-source) shows how to pull it from your own device. |
 
-The build fingerprint on this firmware reports a Google Pixel 3 (`google/blueline/blueline`), so
-`ro.product.brand`, `ro.product.manufacturer` and `ro.product.device` do not identify the projector;
-use `ro.product.model` and `ro.product.firmware`.
+### Installation
 
-**Quick compatibility check** (with ADB connected to the projector):
+Install **Keystone Profiles** from a USB drive using a file manager on the projector, or over ADB:
+
+```powershell
+adb install release\KeystoneProfiles.apk
+```
+
+It installs side-by-side next to the original keystone app and appears in the launcher as **Keystone Profiles**.
+
+To uninstall (export your profiles first, as app data is deleted on uninstall):
+
+```powershell
+adb uninstall io.github.sevenleo.keystoneprofiles
+```
+
+---
+
+## Supported Device
+
+This is the exact hardware and firmware environment the project was designed for and verified against:
+
+| Property | Verified Value | How to read it (`adb shell getprop ...`) |
+|---|---|---|
+| **Model** | **HY320** projector | `ro.product.model` |
+| **Firmware** | **`H713M-android11-v1.0`** | `ro.product.firmware` |
+| **Build** | `SP1A.210812.015-1730867974`, incremental `7679548`, built `2021-08-27` | `ro.build.display.id`, `ro.build.version.incremental` |
+| **Android** | 11 (API 30), security patch `2021-10-05` | `ro.build.version.release`, `ro.build.version.security_patch` |
+| **SoC** | Allwinner H713M (`sun50iw12p1`, platform `ares`), `armeabi-v7a` user space | `ro.sys.cputype`, `ro.hardware`, `ro.board.platform` |
+| **Panel** | `1280×720` | `adb shell wm size` |
+| **Keystone app** | `com.softwinner.tcorrection` (`versionName=11`, `versionCode=30`, APK md5 `382355ae2ed10de73204cf11a2d4a52c`) | `adb shell dumpsys package com.softwinner.tcorrection` |
+
+> [!NOTE]
+> The build fingerprint on this firmware spoofs a Google Pixel 3 (`google/blueline/blueline`), so `ro.product.brand`, `ro.product.manufacturer`, and `ro.product.device` do **not** identify the projector. Always check `ro.product.model` and `ro.product.firmware`.
+
+### Quick Compatibility Check
+
+Run these four commands over ADB before installing on an unverified unit:
 
 ```powershell
 adb shell getprop ro.product.model
@@ -44,166 +91,135 @@ adb shell pm path com.softwinner.tcorrection
 adb shell getprop persist.keystone.zoom.percent
 ```
 
-The app depends on the keystone app `com.softwinner.tcorrection` being installed and on its twelve
-geometry properties (listed under [How it works](#how-it-works)). If the package is missing or
-those properties are empty, the app cannot work on that device.
+Keystone Profiles requires `com.softwinner.tcorrection` to be present and the twelve geometry properties (listed under [How It Works](#how-it-works)) to be populated. If the package is missing or those properties are empty, the app cannot operate on that device.
+
+---
 
 ## Features
 
-- **Save current** — saves the geometry that is on screen (8 corners, zoom, rotation, horizontal
-  and vertical keystone) under a name. The name dialog is pre-filled with the next free
-  `Profile N`, so it can be confirmed with the remote alone.
-- **Profile menu** — selecting a profile opens **Apply** (with confirmation), **Rename**,
-  **Delete** (with confirmation) and Cancel. A long press deletes directly.
-- **Remote-friendly name entry** — the save and rename dialogs have their own key grid (digits,
-  letters with an `ABC`/`abc` toggle, `- _ . ,`, Space, Delete, Clear). The system keyboard is not
-  used, because the projector's Bluetooth remote sends `ENTER` on OK, which the system keyboard
-  takes as "done" instead of typing the selected key. The grid accepts both `ENTER` and
-  `DPAD_CENTER`. The first key typed replaces the suggested name.
-- **Export and import** — *Export* writes every profile to
-  `Download/keystone-profiles-<date>-<time>.json` (through MediaStore; no permission needed, and
-  visible to file managers), for a backup or to copy profiles to another projector. *Import* opens
-  the installed file picker and adds the profiles of the chosen file to the list. Names already in
-  the list get a number (`Living room (2)`), and a file with any profile outside the limits is
-  refused whole.
-- **Projected-image check** — the list marks the profile that is on screen with
-  `[projected now]`. *Save current* refuses to save stored settings that are not what the
-  projector shows, and after an apply the app reports **Image verified** or **Not projected yet**
-  with the keys to press.
-- **Undo last apply** — the geometry in use is saved before every apply and can be written back.
-- **Shortcut to the original** — opens the projector's own image settings screen.
-- **Dark theme** by default, with a light/dark toggle.
-- **Visible in every launcher** — declares both `LAUNCHER` and `LEANBACK_LAUNCHER` (TV launchers
-  list only the latter) and has a 320×180 TV banner.
-- **No background work** — no service, no boot receiver, no permissions. Nothing runs until the
-  app is opened.
+### Profile Management
+- **Save current geometry** — captures the active on-screen geometry (8 corners, zoom, rotation, horizontal and vertical keystone) under a custom name. Pre-fills `Profile N` so you can confirm with a single remote click.
+- **Profile context menu** — select a profile for **Apply** (with confirmation), **Rename**, **Delete** (with confirmation), or **Cancel**; long-press deletes directly.
+- **Backup & portability** — **Export** writes all profiles to `Download/keystone-profiles-<date>-<time>.json` via `MediaStore` (no storage permission needed). **Import** merges profiles from a chosen JSON file, auto-numbering duplicate names (`Living room (2)`) and rejecting the entire file if any profile violates safety limits.
 
-## How to use
+### Remote-Friendly TV UX
+- **Custom D-pad key grid** — save and rename dialogs include a built-in key grid (digits, `ABC`/`abc` toggle, `- _ . ,`, Space, Delete, Clear) accepting both `ENTER` and `DPAD_CENTER`. The system IME is avoided because the HY320 Bluetooth remote sends `ENTER` on OK, which Android's keyboard interprets as "Done" instead of typing characters. The first key press replaces the suggested name.
+- **Universal launcher visibility** — declares both `LAUNCHER` and `LEANBACK_LAUNCHER` (required by Android TV launchers) and ships a `320×180` TV banner.
+- **Theme support** — defaults to dark theme for projector viewing, with a System / Light / Dark toggle.
+- **Direct shortcut** — includes a button to open the original projector image settings.
+
+### Verification & Safety
+- **Projected-image verification** — marks the currently active profile with `[projected now]`. **Save current** refuses to record unapplied settings when stored properties differ from what is projected, and **Apply** reports **Image verified** or **Not projected yet** with the exact keys to press.
+- **One-step Undo** — backs up the previous geometry before every apply so it can be restored anytime.
+
+### Zero-Footprint Design
+- **No background work** — no persistent service, no boot receiver, and zero Android permissions. Nothing runs until you open the app.
+
+---
+
+## How to Use
 
 1. Adjust the image as usual in the projector's own keystone settings.
-2. Open **Keystone Profiles** → **Configuration profiles** → **Save current**, type a name and
-   press **OK**.
-3. To use a profile later: select it → **Apply** → confirm. The app writes the profile and opens
-   the original app's **Zoom** screen. Press **Down, then Up** there (or **Up, then Down** if the
-   profile's zoom is 50), then **Back**. The projector moves the image only when the original app
-   re-applies it, which those two key presses do.
-4. Back in the list, the app confirms **Image verified** when the image matches the profile.
+2. Open **Keystone Profiles** → **Configuration profiles** → **Save current**, enter a name, and select **OK**.
+3. To restore a profile later, select it → **Apply** → confirm. Keystone Profiles writes the profile properties and opens the stock app's **Zoom** screen.
+4. On the **Zoom** screen, press **Down, then Up** on the remote (or **Up, then Down** if the profile's zoom is `50`), then press **Back**. These two key presses instruct the stock app to push the updated geometry to the display hardware.
+5. Back in the profile list, Keystone Profiles verifies the hardware mirrors and displays **Image verified**.
 
-## How it works
+---
 
-The keystone app runs as the system user. Every image change ends in a SurfaceFlinger binder call
-(`transact(1050, "android.ui.ISurfaceComposer")` with eight corner offsets) that SurfaceFlinger
-accepts only from uid 0 or 1000. An ordinary app cannot make that call, so the work is split:
+## How It Works
 
-1. **Keystone Profiles writes the twelve source properties** of a profile:
-   `persist.cus.keystone.{lbx,lby,ltx,lty,rbx,rby,rtx,rty}` (corners),
-   `persist.keystone.zoom.percent`, `persist.keystone.rotation.degree`,
-   `persist.keystone.horizontal.degree` and `persist.keystone.vertical.degree`.
-2. **The original app moves the image.** Each Up/Down press in its exported
-   `com.softwinner.tcorrection.projection.ZoomActivity` recomputes the whole geometry from those
-   properties and sends it to SurfaceFlinger. The original then stores the result in eight mirror
-   properties, `persist.display.keystone_*`.
+The stock keystone app (`com.softwinner.tcorrection`) runs with system UID (`android.uid.system`). Every visual geometry update ends in a SurfaceFlinger binder call (`transact(1050, "android.ui.ISurfaceComposer")` carrying eight corner offsets) that SurfaceFlinger accepts only from UID `0` or `1000`. Because an ordinary third-party app cannot make that call, Keystone Profiles splits the responsibility cleanly:
 
-`Geometry.java` is a pure-Java copy of the original's corner math, checked bit-exact against two
-geometries read from the device. Comparing its result with the mirrors tells whether a geometry is
-the one projected now.
-
-### Safety guards on every apply
-
-- **Allowlist:** only the twelve properties above are written; never a mirror, motor, vendor or
-  auto-keystone property.
-- **Limits of the original screens:** zoom `50..100`; horizontal and vertical `-40..40`; corners
-  `0..210` in steps of `3`; rotation `0`. Values outside are rejected, never clamped, both on import
-  and on apply.
-- **Auto keystone:** applying is refused while `persist.sys.auto.trapezoid` is on, because the
-  original's sensor loop would overwrite the corners.
-- **Backup and Undo:** the values in use are saved before every apply.
-- **Read-back:** every written property is read back; on any mismatch the previous values are
-  restored and the apply is reported as failed.
-- **No privileged paths:** writes use the hidden `SystemProperties.set` through reflection only.
-  The app never runs `su`, never calls SurfaceFlinger and never writes sysfs.
-
-## Install
-
-Download [release/KeystoneProfiles.apk](release/KeystoneProfiles.apk) and install it from a USB
-drive with a file manager, or over ADB:
-
-```powershell
-adb install release\KeystoneProfiles.apk
+```mermaid
+flowchart LR
+    A["Keystone Profiles<br/>(unprivileged app)"] -->|"1. Writes 12 allowlisted<br/>SystemProperties"| B["Android Property Service<br/>(persist.cus.keystone.* / persist.keystone.*)"]
+    A -->|"2. Launches"| C["com.softwinner.tcorrection<br/>(ZoomActivity)"]
+    C -->|"3. User presses Down/Up<br/>recomputes & commits"| D["SurfaceFlinger<br/>transact(1050)"]
+    D -->|"4. Updates mirrors"| E["persist.display.keystone_*<br/>(8 corner floats)"]
+    E -->|"5. Verified by Geometry.java"| A
 ```
 
-It installs next to the original keystone app and appears in the launcher as
-**Keystone Profiles**. To remove it: `adb uninstall io.github.sevenleo.keystoneprofiles` (the
-saved profiles are removed with it; export them first).
+1. **Keystone Profiles writes the 12 source properties:**
+   - Corners: `persist.cus.keystone.{lbx,lby,ltx,lty,rbx,rby,rtx,rty}`
+   - Controls: `persist.keystone.zoom.percent`, `persist.keystone.rotation.degree`, `persist.keystone.horizontal.degree`, `persist.keystone.vertical.degree`
+2. **The stock app updates the display:** Pressing Up/Down in `com.softwinner.tcorrection.projection.ZoomActivity` recalculates the geometry from those source properties, sends it to `SurfaceFlinger`, and persists the resulting eight mirror values in `persist.display.keystone_*`.
+3. **Bit-exact verification:** `Geometry.java` mirrors the original app's corner math (validated bit-exact against device captures) and compares the expected corners against `persist.display.keystone_*` to confirm whether a profile is currently projected.
+
+---
+
+## Safety Guards
+
+Every apply and import enforces strict validation:
+
+- **Strict allowlist:** only the 12 source properties above are ever written — never display mirrors, motor sysfs nodes, OEM vendor paths, or auto-keystone flags.
+- **Exact range enforcement:** zoom `50..100`; horizontal and vertical `-40..40`; corners `0..210` in steps of `3`; rotation `0`. Out-of-range values are rejected rather than clamped, both on import and on apply.
+- **Auto-keystone lock check:** applying is blocked while `persist.sys.auto.trapezoid` is enabled, preventing the stock sensor loop from immediately overwriting your corners.
+- **Pre-apply backup & Undo:** current property values are saved internally before every apply.
+- **Read-back verification:** every written property is read back immediately; if any value mismatches, the previous values are restored and the apply fails safely.
+- **No privileged escalation:** writes use Android's hidden `SystemProperties.set` via reflection only — never `su`, never direct `SurfaceFlinger` calls, and never `sysfs` writes.
+
+---
 
 ## Recovery
 
-If an applied geometry is unusable:
+If an applied geometry ever leaves the image distorted or unusable:
 
-1. **Undo last apply** in Keystone Profiles, then Down/Up in the original Zoom screen.
-2. In the original app's *Corner Correction* screen, MENU resets all corners and angles to `0`
-   and the zoom to `100`.
-3. Over ADB, if the shell can run `su` (it can on the tested firmware), write known values back
-   and re-apply them from the original Zoom screen, for example:
+1. Use **Undo last apply** inside Keystone Profiles, then press **Down, then Up** in the stock Zoom screen.
+2. Open the stock app's **Corner Correction** screen and press **MENU** on the remote to reset all corners and angles to `0` and zoom to `100`.
+3. Over ADB (if your shell supports `su`, which the tested `H713M-android11-v1.0` firmware allows), restore safe values manually and trigger a re-apply in the stock Zoom screen:
+
+> [!CAUTION]
+> Always record your current twelve keystone properties (`adb shell getprop | findstr keystone`) before experimenting on an untested device or firmware.
 
 ```powershell
 adb shell su 0 setprop persist.keystone.zoom.percent 100
 ```
 
-Before experimenting on a new device, note the twelve values with
-`adb shell getprop | findstr keystone`.
+---
 
-## Known limitations
+## Known Limitations
 
-- **Property writes from an ordinary app** work on the tested firmware. Other firmware may refuse
-  them; the apply then fails safely and nothing changes.
-- **Applying needs two key presses** in the original Zoom screen; the app cannot move the image
-  by itself.
-- **Focus and aspect ratio are not covered.** Focus is driven by a separate privileged component,
-  and the original app has no aspect-ratio control.
-- **The original `TCorrectionActivity` must not be opened directly**: it reads the
-  `persist.display.keystone_*` floats as integers and would zero the keystone. Keystone Profiles
-  never opens it.
-- **Not yet verified on the device:** an apply that changes the image to a *different* saved
-  profile end to end (applies of the profile already projected, save, rename, delete, export and
-  import were verified).
+- **Unverified firmware behavior:** property writes from an ordinary app succeed on `H713M-android11-v1.0`, whereas stricter firmware builds may block them; in that case, applies fail safely without altering settings.
+- **Two-press handoff:** updating the live image requires pressing Down/Up (or Up/Down) in the stock Zoom screen because only the system-signed app can invoke `SurfaceFlinger`.
+- **Focus & aspect ratio:** focus is controlled by a separate privileged motor subsystem, and the stock app exposes no aspect-ratio setting.
+- **Stock `TCorrectionActivity` quirk:** never launch the original `TCorrectionActivity` directly — it reads `persist.display.keystone_*` floats as integers and zeroes out keystone values. Keystone Profiles never opens it.
+- **End-to-end profile switch verification:** saving, renaming, deleting, exporting, importing, and re-applying the already-projected profile were verified on hardware; switching end-to-end to a *different* saved profile has not yet been hardware-verified.
 
-## Build
+---
 
-The build runs on Windows with PowerShell. It decodes the original APK with Apktool, overlays the
-manifest and resources, applies smali transforms, compiles the Java sources into a second dex and
-signs the result.
+## Build from Source
+
+The build pipeline runs on Windows with PowerShell. It decodes your projector's stock APK with Apktool, overlays the manifest, resources, and icons, applies smali patches, compiles the Java sources into `classes2.dex`, and signs the output APK.
 
 ### Toolchain
 
-Place these under `tools\` (the folder is not tracked; `tools\env.ps1` puts them on `PATH`):
+Place the required tools under `tools\` (untracked; `tools\env.ps1` adds them to `PATH`). **JDK 17** (`javac`) must also be available on `PATH`.
 
-| Folder | Content | Version used |
+| Folder | Contents | Version used |
 |---|---|---|
-| `tools\apktool\` | `apktool_3.0.3.jar` and `apktool.bat` | Apktool 3.0.3 |
-| `tools\build-tools\` | Android SDK build-tools (aapt2, d8, zipalign, apksigner) | 34.0.0 |
-| `tools\android-30\` | `android.jar` of the Android 11 SDK platform | API 30 |
-| `tools\platform-tools\` | `adb` | 37.0.1 |
+| `tools\apktool\` | `apktool_3.0.3.jar` and `apktool.bat` | Apktool `3.0.3` |
+| `tools\build-tools\` | Android SDK build-tools (`aapt2`, `d8`, `zipalign`, `apksigner`) | `34.0.0` |
+| `tools\android-30\` | Android 11 SDK platform (`android.jar`) | API `30` |
+| `tools\platform-tools\` | `adb` | `37.0.1` |
 
-A JDK 17 must be installed (`javac` on `PATH`).
-
-### Steps
+### Build Steps
 
 ```powershell
-# 1. copy the original APK from your projector (never published here)
+# 1. Pull the original APK from your own projector (never distributed here)
 adb pull /system/app/TCorrectionJM/TCorrectionJM.apk original-apk\TCorrectionJM.apk
 
-# 2. decode it (once)
+# 2. Decode it once with Apktool
 java -jar tools\apktool\apktool_3.0.3.jar d original-apk\TCorrectionJM.apk -o work\decoded
 
-# 3. create a signing key (once) and keys\signing.ps1
+# 3. Create a signing keystore (once) and configure keys\signing.ps1
 keytool -genkeypair -keystore keys\release.keystore -storetype PKCS12 -alias release -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=Keystone Profiles"
 
-# 4. build
+# 4. Run the full clean build
 powershell -ExecutionPolicy Bypass -File build\build-all.ps1 -Clean
 ```
 
-`keys\signing.ps1` is a small untracked script read by the build:
+Create an untracked `keys\signing.ps1` file with your keystore credentials:
 
 ```powershell
 $Keystore = "$root\keys\release.keystore"
@@ -212,19 +228,14 @@ $KsPass   = '<keystore password>'
 $KeyPass  = '<key password>'
 ```
 
-Keep the same key for every release: Android installs an update over the app only when it is
-signed with the same key. A build made with your own key cannot update the published APK; uninstall
-it first.
+> [!IMPORTANT]
+> Keep the same signing key across upgrades. Android only installs updates signed with the same certificate; self-signed builds require uninstalling any pre-installed release first.
 
-`build-all.ps1` rebuilds `classes2.dex` (`build-dex.ps1`), copies `work\decoded`, writes the app
-version, overlays manifest, icons and values, applies the smali transforms, runs `apktool b`,
-injects the dex, zip-aligns, signs, and checks the result with `apksigner verify` and
-`aapt2 dump badging`. The output is `out\KeystoneProfiles.apk`; copy it to `release\` to publish.
-The version is set at the top of `build-all.ps1`.
+`build-all.ps1` compiles `classes2.dex` (`build-dex.ps1`), copies `work\decoded`, sets the version from the top of `build-all.ps1`, overlays the manifest, icons, and resources, runs `apply-smali-patch.ps1`, rebuilds via `apktool b`, injects `classes2.dex`, runs `zipalign`, signs the APK, and validates it with `apksigner verify` and `aapt2 dump badging`. Output is written to `out\KeystoneProfiles.apk`.
 
 ### Tests
 
-`JsonProfileTest` is a plain `main` program that needs only the JDK:
+`JsonProfileTest` is a standalone pure-JVM test runner requiring only the JDK:
 
 ```powershell
 $t = Join-Path $env:TEMP 'kp-test'
@@ -233,57 +244,57 @@ javac -d $t "$p\Json.java" "$p\Profile.java" "$p\ProfileJson.java" "$p\Geometry.
 java -cp $t io.github.sevenleo.keystoneprofiles.profile.JsonProfileTest
 ```
 
-It prints one `PASS` line per case and `ALL TESTS PASSED`. The cases cover JSON round trips,
-malformed input, import merge renaming, the validation limits, whole-file import rejection, the
-re-apply key order and the corner math against two geometries read from the device.
+It outputs `PASS` per case followed by `ALL TESTS PASSED`, covering JSON serialization round trips, malformed inputs, import merge renaming, range validation, whole-file import rejection, re-apply key order, and corner math verified against hardware captures.
 
-## Source layout
+---
 
+## Project Structure
+
+```text
+src\
+  app-overlay\
+    AndroidManifest.main.xml         manifest (2 activities, isolated provider, <queries>)
+    res\values\                      mod_strings.xml, mod_colors.xml, styles.xml (dark themes)
+    icons\                           projector-source.png and generated mipmaps + TV banner
+  java\io\github\sevenleo\keystoneprofiles\
+    Props.java                       reflection-based SystemProperties access
+    Prefs.java, ThemeKit.java        theme preference and UI theme helper
+    profile\Json.java                dependency-free JSON parser/writer
+    profile\Profile.java             profile model, validation limits, key order
+    profile\Geometry.java            mirror of stock corner geometry math
+    profile\ProfileJson.java         JSON (de)serialization and import validation/merge
+    profile\ProfileStore.java        profiles.json and Undo backup storage
+    profile\ProfileApply.java        allowlisted property write, backup, read-back, Undo
+    ui\ModSettingsActivity.java      entry screen
+    ui\ProfileListActivity.java      profile list, menu, D-pad key grid, export/import
+    FileIo.java, sys\FlingerBridge.java   unused stubs referenced only by unreachable original code
+  test\...\JsonProfileTest.java      pure-JVM test suite
+build\
+  build-all.ps1                      end-to-end build pipeline
+  build-dex.ps1                      javac + d8 -> classes2.dex
+  apply-smali-patch.ps1              smali transformations with read-back checks
+  build-icons.ps1                    generates launcher icons and TV banner
+release\KeystoneProfiles.apk         published release APK
+docs\                                original app reverse engineering, changelog, plans
 ```
-src\app-overlay\
-    AndroidManifest.main.xml   manifest: two activities, lifecycle provider, <queries> for the original
-    res\values\                mod_strings.xml, mod_colors.xml, styles.xml (with the dark themes)
-    icons\                     projector-source.png and the generated mipmaps and TV banner
-src\java\io\github\sevenleo\keystoneprofiles\
-    Props.java                 system-property access (setDirect: reflection only)
-    Prefs.java, ThemeKit.java  theme preference and theme application
-    profile\Json.java          dependency-free JSON writer and parser
-    profile\Profile.java       profile model, limits, re-apply key order
-    profile\Geometry.java      copy of the original corner math
-    profile\ProfileJson.java   (de)serialization, validated import, import merge
-    profile\ProfileStore.java  profiles.json and the Undo backup in the app's files folder
-    profile\ProfileApply.java  allowlisted write with backup and read-back, Undo, capture
-    ui\ModSettingsActivity.java    start screen
-    ui\ProfileListActivity.java    profile list, menu, key grid, export and import
-    FileIo.java, sys\FlingerBridge.java   used only by original code that no manifest entry reaches
-src\test\...\JsonProfileTest.java  pure-JVM tests
-build\build-all.ps1            full build
-build\build-dex.ps1            javac + d8 -> classes2.dex
-build\apply-smali-patch.ps1    smali transforms with read-back assertions
-build\build-icons.ps1          launcher icons and TV banner from the source PNG
-release\KeystoneProfiles.apk   published APK
-docs\                          analysis of the original app, changelog
-```
 
-Local, untracked folders: `tools\` (toolchain), `original-apk\` (your copy of the vendor APK),
-`work\` (decoded tree and intermediates), `out\` (build output) and `keys\` (signing key).
+Untracked local directories: `tools\`, `original-apk\`, `work\`, `out\`, and `keys\`.
 
-The decoded original code is still compiled into the APK, but no manifest entry points to its
-screens, so it never runs. Strings for the new screens are resolved by name (`getIdentifier`)
-because the dex has no generated `R` class for the new package.
+---
 
 ## Documentation
 
-| Guide | Content |
+| Document | Description |
 |---|---|
-| [docs/analysis/app-map.md](docs/analysis/app-map.md) | Static map of the original keystone app, with four subsystem dossiers |
-| [docs/TCorrectionJM.md](docs/TCorrectionJM.md) | Short note on the original app |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Change history |
-| [AGENTS.md](AGENTS.md) | Rules for contributors and coding agents |
+| [docs/analysis/app-map.md](docs/analysis/app-map.md) | Consolidated static analysis of `TCorrectionJM.apk` and links to the four subsystem dossiers |
+| [docs/TCorrectionJM.md](docs/TCorrectionJM.md) | Summary of the stock keystone app (`com.softwinner.tcorrection`) |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Release history and changes |
+| [AGENTS.md](AGENTS.md) | Repository rules and conventions for contributors and coding agents |
 
-## Disclaimer
+---
 
-Keystone Profiles is an independent project, not affiliated with or endorsed by the projector's
-manufacturer. The APK is built from the manufacturer's keystone app and contains its code and
-resources. It changes display settings of the projector: use it at your own risk, and only on a
-device you own.
+## License & Disclaimer
+
+Original source code, overlay resources, build scripts, and documentation in this repository are licensed under the [MIT License](LICENSE).
+
+Keystone Profiles is an independent project and is not affiliated with or endorsed by the projector's manufacturer. Because the built APK repackages components of the manufacturer's stock keystone application, those vendor binaries and resources remain the property of their respective copyright holders and are excluded from the MIT License. Modifying projector display properties is done at your own risk and only on hardware you own.

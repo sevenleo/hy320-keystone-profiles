@@ -1,5 +1,8 @@
 # Changelog
 
+All notable changes to Keystone Profiles are documented in this file.
+This project adheres to [Semantic Versioning](https://semver.org/).
+
 ## Unreleased
 
 ## 3.0.0

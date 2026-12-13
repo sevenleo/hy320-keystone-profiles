@@ -10,7 +10,7 @@ This document describes how `TCorrectionJM.apk` (package `com.softwinner.tcorrec
 
 Out of scope: keystone corner correction itself (documented separately), sensor/accelerometer math, HDCP, USB config update and the general UI framework, except where they feed zoom or motor behaviour.
 
-Constraints of this analysis: static analysis only, performed on the pre-decoded trees already present in the repository (`work\decoded` from apktool, `work\jadx-src` from jadx). No device, no `adb`, no network, no rebuilding. Only English.
+Constraints of this analysis: static analysis only, performed on the pre-decoded trees already present in the repository (`work\decoded` from apktool, `work\jadx-src` from jadx), with no device, `adb`, network, or rebuilding.
 
 ## Evidence
 

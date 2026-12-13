@@ -19,6 +19,7 @@ Rules for any contributor or coding agent working in this repository. Start at t
 |---|---|---|
 | `src/`, `build/`, `tools/env.ps1` | yes | Overlay resources, Java sources, tests, build scripts, environment script |
 | `docs/` | yes | Analysis of the original app, changelog, plans |
+| `LICENSE` | yes | MIT License for original code, scripts, and documentation |
 | `release/KeystoneProfiles.apk` | yes | The published APK |
 | `tools/` (rest), `original-apk/`, `work/`, `out/`, `keys/` | no | Toolchain, vendor APK, decoded tree, build output, signing key |
 
