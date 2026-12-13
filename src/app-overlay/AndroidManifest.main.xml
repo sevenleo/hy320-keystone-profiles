@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:compileSdkVersion="30"
+    android:compileSdkVersionCodename="11"
+    package="io.github.sevenleo.keystoneprofiles"
+    platformBuildVersionCode="30"
+    platformBuildVersionName="11">
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <!-- The original keystone app does every image change; it must be visible to open it. -->
+    <queries>
+        <package android:name="com.softwinner.tcorrection"/>
+    </queries>
+    <application
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:extractNativeLibs="false"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@mipmap/banner"
+        android:label="@string/mod_app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Settings"
+        android:usesNonSdkApi="true">
+        <activity
+            android:name="io.github.sevenleo.keystoneprofiles.ui.ModSettingsActivity"
+            android:exported="true"
+            android:label="@string/mod_app_name"
+            android:theme="@style/Theme.Settings">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <!-- TV launchers list only LEANBACK_LAUNCHER activities. -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="io.github.sevenleo.keystoneprofiles.ui.ProfileListActivity"
+            android:exported="false"
+            android:label="@string/mod_app_name"
+            android:theme="@style/Theme.Settings"/>
+        <provider
+            android:authorities="io.github.sevenleo.keystoneprofiles.lifecycle-process"
+            android:exported="false"
+            android:multiprocess="true"
+            android:name="androidx.lifecycle.ProcessLifecycleOwnerInitializer"/>
+    </application>
+</manifest>

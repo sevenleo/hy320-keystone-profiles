@@ -1,0 +1,37 @@
+# Generated build trees, signed outputs and logs
+work/
+out/
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Java and Android build artifacts
+*.class
+*.dex
+
+# Portable toolchain (large, reinstallable); keep only the environment script
+tools/*
+!tools/env.ps1
+
+# Third-party analysis checkouts, if recreated for a new analysis
+rea/
+
+# Signing keys and APK binaries (vendor input and build outputs)
+keys/
+*.keystore
+*.jks
+*.pk8
+*.apk
+*.idsig
+# The vendor APK is never published: each user pulls it from their own projector.
+original-apk/
+# The released mod APK is published for direct download.
+!release/KeystoneProfiles.apk
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
