@@ -1,7 +1,7 @@
 # Generated build trees, signed outputs and logs
 work/
 out/
-*.log
+*.lognew
 *.tmp
 *.bak
 *.orig
@@ -32,3 +32,4 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+AGENTS.md

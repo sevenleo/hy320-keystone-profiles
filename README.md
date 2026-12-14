@@ -98,19 +98,21 @@ Keystone Profiles requires `com.softwinner.tcorrection` to be present and the tw
 ## Features
 
 ### Profile Management
+- **Unified main screen** — opens directly to your saved profiles with **Save Current**, **Undo**, **Import**, **Export**, **Projector Settings**, and the **Theme** toggle reachable from one screen.
 - **Save current geometry** — captures the active on-screen geometry (8 corners, zoom, rotation, horizontal and vertical keystone) under a custom name. Pre-fills `Profile N` so you can confirm with a single remote click.
-- **Profile context menu** — select a profile for **Apply** (with confirmation), **Rename**, **Delete** (with confirmation), or **Cancel**; long-press deletes directly.
+- **One-click profile actions** — select any profile card to apply it with a single confirmation (**Apply & Open Zoom**), or use the inline **Rename** and **Delete** buttons on the same row (Delete prompts with a simple confirmation).
 - **Backup & portability** — **Export** writes all profiles to `Download/keystone-profiles-<date>-<time>.json` via `MediaStore` (no storage permission needed). **Import** merges profiles from a chosen JSON file, auto-numbering duplicate names (`Living room (2)`) and rejecting the entire file if any profile violates safety limits.
 
 ### Remote-Friendly TV UX
 - **Custom D-pad key grid** — save and rename dialogs include a built-in key grid (digits, `ABC`/`abc` toggle, `- _ . ,`, Space, Delete, Clear) accepting both `ENTER` and `DPAD_CENTER`. The system IME is avoided because the HY320 Bluetooth remote sends `ENTER` on OK, which Android's keyboard interprets as "Done" instead of typing characters. The first key press replaces the suggested name.
+- **High-contrast D-pad focus** — rounded cards and action buttons highlight clearly in both dark and light themes for effortless navigation on a 1280×720 screen.
 - **Universal launcher visibility** — declares both `LAUNCHER` and `LEANBACK_LAUNCHER` (required by Android TV launchers) and ships a `320×180` TV banner.
-- **Theme support** — defaults to dark theme for projector viewing, with a System / Light / Dark toggle.
-- **Direct shortcut** — includes a button to open the original projector image settings.
+- **Theme support** — defaults to dark theme for projector viewing, with a header toggle between Light and Dark.
+- **Direct shortcut** — includes a header button to open the original projector image settings.
 
 ### Verification & Safety
-- **Projected-image verification** — marks the currently active profile with `[projected now]`. **Save current** refuses to record unapplied settings when stored properties differ from what is projected, and **Apply** reports **Image verified** or **Not projected yet** with the exact keys to press.
-- **One-step Undo** — backs up the previous geometry before every apply so it can be restored anytime.
+- **Projected-image verification** — marks the currently active profile with a `PROJECTED` badge and green accent bar. **Save Current** refuses to record unapplied settings when stored properties differ from what is projected, and returning from the Zoom screen verifies the hardware mirrors automatically (prompting only if the image has not been updated yet).
+- **One-step Undo** — backs up the previous geometry before every apply so it can be restored anytime with a single confirmation.
 
 ### Zero-Footprint Design
 - **No background work** — no persistent service, no boot receiver, and zero Android permissions. Nothing runs until you open the app.
@@ -119,11 +121,12 @@ Keystone Profiles requires `com.softwinner.tcorrection` to be present and the tw
 
 ## How to Use
 
-1. Adjust the image as usual in the projector's own keystone settings.
-2. Open **Keystone Profiles** → **Configuration profiles** → **Save current**, enter a name, and select **OK**.
-3. To restore a profile later, select it → **Apply** → confirm. Keystone Profiles writes the profile properties and opens the stock app's **Zoom** screen.
+1. Adjust the image as usual in the projector's own keystone settings (or use **Projector Settings** in the header).
+2. Open **Keystone Profiles** → **Save Current**, enter a name, and select **OK**.
+3. To restore a profile later, select its card → **Apply & Open Zoom**. Keystone Profiles writes the profile properties and opens the stock app's **Zoom** screen directly.
 4. On the **Zoom** screen, press **Down, then Up** on the remote (or **Up, then Down** if the profile's zoom is `50`), then press **Back**. These two key presses instruct the stock app to push the updated geometry to the display hardware.
-5. Back in the profile list, Keystone Profiles verifies the hardware mirrors and displays **Image verified**.
+5. Back in Keystone Profiles, the app verifies the hardware mirrors and marks the profile as **PROJECTED**.
+6. To rename or remove a profile, press **→** on the remote from any profile row to reach its inline **Rename** or **Delete** button.
 
 ---
 
@@ -253,7 +256,7 @@ It outputs `PASS` per case followed by `ALL TESTS PASSED`, covering JSON seriali
 ```text
 src\
   app-overlay\
-    AndroidManifest.main.xml         manifest (2 activities, isolated provider, <queries>)
+    AndroidManifest.main.xml         manifest (single activity, isolated provider, <queries>)
     res\values\                      mod_strings.xml, mod_colors.xml, styles.xml (dark themes)
     icons\                           projector-source.png and generated mipmaps + TV banner
   java\io\github\sevenleo\keystoneprofiles\
@@ -265,8 +268,8 @@ src\
     profile\ProfileJson.java         JSON (de)serialization and import validation/merge
     profile\ProfileStore.java        profiles.json and Undo backup storage
     profile\ProfileApply.java        allowlisted property write, backup, read-back, Undo
-    ui\ModSettingsActivity.java      entry screen
-    ui\ProfileListActivity.java      profile list, menu, D-pad key grid, export/import
+    ui\ModSettingsActivity.java      unified main screen, profile list, D-pad key grid, export/import
+    ui\UiKit.java                    dark/light palettes, D-pad focus drawables, styled controls
     FileIo.java, sys\FlingerBridge.java   unused stubs referenced only by unreachable original code
   test\...\JsonProfileTest.java      pure-JVM test suite
 build\

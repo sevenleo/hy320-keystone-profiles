@@ -1,4 +1,4 @@
-# Keystone Profiles — full build pipeline
+﻿# Keystone Profiles — full build pipeline
 # Produces:
 #   out\KeystoneProfiles.apk   (signed with the key named in keys\signing.ps1)
 #
@@ -7,8 +7,8 @@
 param([switch]$Clean)
 
 # App version written into the APK (keep in step with docs\CHANGELOG.md).
-$VersionName = '3.0.0'
-$VersionCode = 300
+$VersionName = '3.1.0'
+$VersionCode = 310
 
 $ErrorActionPreference = 'Stop'
 $root = (Get-Item .).FullName

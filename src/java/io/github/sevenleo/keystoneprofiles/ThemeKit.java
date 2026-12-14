@@ -28,20 +28,21 @@ public final class ThemeKit {
         }
     }
 
-    public static void apply(Activity activity) {
-        String m = Prefs.getThemeMode(activity);
-        boolean dark;
+    /** Returns true when dark theme is active, resolving "system" against uiMode. */
+    public static boolean isDark(Context ctx) {
+        String m = Prefs.getThemeMode(ctx);
         if ("dark".equals(m)) {
-            dark = true;
-        } else if ("light".equals(m)) {
-            dark = false;
-        } else {
-            // system
-            int uiMode = activity.getResources().getConfiguration().uiMode;
-            dark = (uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            return true;
         }
+        if ("light".equals(m)) {
+            return false;
+        }
+        int uiMode = ctx.getResources().getConfiguration().uiMode;
+        return (uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
 
-        if (dark) {
+    public static void apply(Activity activity) {
+        if (isDark(activity)) {
             int id = activity.getResources().getIdentifier(DARK_STYLE, "style", activity.getPackageName());
             if (id == 0) {
                 id = activity.getResources().getIdentifier(DARK_STYLE2, "style", activity.getPackageName());

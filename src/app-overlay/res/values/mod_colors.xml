@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Keystone Profiles dark colors -->
-    <color name="mod_window_dark">#FF121212</color>
-    <color name="mod_status_dark">#FF121212</color>
+    <color name="mod_window_dark">#FF111317</color>
+    <color name="mod_status_dark">#FF111317</color>
 </resources>
